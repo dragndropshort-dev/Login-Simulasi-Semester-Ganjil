@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daftar Akun Siswa — Pilih Kelas</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:18px;background:#f6f8fb;color:#111}
+    .container{max-width:980px;margin:0 auto}
+    h1{font-size:20px;margin-bottom:6px}
+    select{padding:8px 10px;font-size:16px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:8px;border:1px solid #e2e8f0;text-align:left;font-size:13px}
+    th{background:#eef3fb}
+    .small{color:#444}
+    .note{margin-top:8px;color:#666;font-size:13px}
+    .actions{margin-top:12px}
+    button{padding:8px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daftar Akun Siswa LOGIN SIMULASI SEMESTER GANJIL</h1>
+    <p class="small">Pilih kelas lalu akan muncul nama, username, dan password. <strong>Password sama dengan username</strong>.</p>
+
+    <label for="kelasSelect">Pilih Kelas:</label>
+    <select id="kelasSelect" onchange="showClass()">
+      <option value="">-- Pilih Kelas --</option>
+      <option>X AK 1</option>
+      <option>X AK 2</option>
+      <option>X AK 3</option>
+      <option>X DKV 1</option>
+      <option>X DKV 2</option>
+      <option>XI AK 1</option>
+      <option>XI AK 2</option>
+      <option>XI AK 3</option>
+      <option>XI AK 4</option>
+      <option>XI DKV</option>
+      <option>XII AK 1</option>
+      <option>XII AK 2</option>
+      <option>XII AK 3</option>
+      <option>XII AK 4</option>
+      <option>XII AK 5</option>
+      <option>XII DKV</option>
+    </select>
+
+    <div class="actions">
+      <button onclick="copyTable()">Copy tabel (Ctrl+C)</button>
+      <button onclick="downloadCSV()">Download CSV</button>
+    </div>
+
+    <div id="result"></div>
+
+    <p class="note">Catatan: data sudah tertanam dalam HTML. Ketua kelas tinggal pilih kelas -> copy -> share ke grup.</p>
+
+    <!-- RAW DATA: setiap baris: USERNAME \t NAMA SISWA \t PASSWORD (ignored) \t KELAS -->
+    <textarea id="rawData" style="display:none;">
+USERNAME	NAMA SISWA	PASSWORD	KELAS
+A1	Ahmad Fa'iz Zulfa Hamdani	A1	X AK 1
+A2	Ahmad Nur Yasin Fadillah	A2	X AK 1
+A3	Ahmad Zaki Haydzar Habibi	A3	X AK 1
+A4	Batulia Anjani	A4	X AK 1
+A5	Cinta Prisilia Octaviona	A5	X AK 1
+A6	Eva Wahyu Kurniawati	A6	X AK 1
+A7	Hafiz Rafi Pradita	A7	X AK 1
+A8	Hilmy Zakaria R	A8	X AK 1
+A9	Ledis Eva Dilvavira	A9	X AK 1
+A10	Maroatul Wakiah	A10	X AK 1
+A11	Moch Tafril Qaul Wildan	A11	X AK 1
+A12	Mohamad Firmansyah	A12	X AK 1
+A13	Mohammad Ali Afdillah	A13	X AK 1
+A14	Muhamad Thulub Ikhwani	A14	X AK 1
+A15	Nur Lailatus Syarifa	A15	X AK 1
+A16	Rani Setyoningsih	A16	X AK 1
+A17	Rania Sifa Septri Ramadani	A17	X AK 1
+A18	Rima Putri Nurhayati	A18	X AK 1
+A19	Rino Ahmad Fuad Zamzami	A19	X AK 1
+A20	Siska Diah Wulandari	A20	X AK 1
+A21	Siti Shofiyah Zalzabila	A21	X AK 1
+A22	Tamara Zaski Amelia	A22	X AK 1
+A23	Zaura Septia Ramadani	A23	X AK 1
+B1	Agus Fengki Purnomo	B1	X AK 2
+B2	Ahmad Wafirul Huda	B2	X AK 2
+B3	Ananda Paramitha	B3	X AK 2
+B4	Az Zukhruf Nur Adin Rahmat	B4	X AK 2
+B5	Dania Maulani Cahya	B5	X AK 2
+B6	Diah Ayu Anggraini	B6	X AK 2
+B7	Enggar Aulia  Maghfiroh	B7	X AK 2
+B8	Hajar Zidatur Rozaq	B8	X AK 2
+B9	Intan Dwi Permatasari	B9	X AK 2
+B10	Iqbal Almas Swarozky	B10	X AK 2
+B11	M. Makruf Abdul Aziz	B11	X AK 2
+B12	M. Wildan	B12	X AK 2
+B13	Mega Mei Lestari	B13	X AK 2
+B14	Miftakhul Jannah Febriyani	B14	X AK 2
+B15	Moch. Arya Pratama Putra	B15	X AK 2
+B16	Nilma Khoirun Nisa	B16	X AK 2
+B17	Noval Bayu Pratama	B17	X AK 2
+B18	Putri Devita Maharani	B18	X AK 2
+B19	Riham Novi Lailani	B19	X AK 2
+B20	Risma Indri Arta Nimas Setia Putri	B20	X AK 2
+B21	Sheren Destra Aurora	B21	X AK 2
+B22	Siti Muhaiminatul Firda Yanti	B22	X AK 2
+B23	Siti Novia Rahmawati	B23	X AK 2
+B24	Sukma Anjani	B24	X AK 2
+B25	Suli Arta Dwi S	B25	X AK 2
+B26	Vemil Angrenata	B26	X AK 2
+C1	Ahmad Ibnu Aqil	C1	X AK 3
+C2	Ahmad Ridho Andrean	C2	X AK 3
+C3	Azril Wahyu Ramadhani	C3	X AK 3
+C4	Cinta Nina Maysaroh	C4	X AK 3
+C5	Devi Maulida Fasla	C5	X AK 3
+C6	Elsky Revano Ramadhani	C6	X AK 3
+C7	Fitri Febiani	C7	X AK 3
+C8	M Fahrul Denis Kurniawan	C8	X AK 3
+C9	M. Okta Septian Aldi Saputra	C9	X AK 3
+C10	M. Riyo Ramadhani	C10	X AK 3
+C11	M. Trio Ardan Habibi	C11	X AK 3
+C12	Mahmud Asary	C12	X AK 3
+C13	Mohamad Ilham	C13	X AK 3
+C14	Mohammad Galang Saputra	C14	X AK 3
+C15	Mohammad Rixqi Aprilianto	C15	X AK 3
+C16	Muhammad Derby Juliano	C16	X AK 3
+C17	Naura Putri Zahra Rayyani	C17	X AK 3
+C18	Nia Falentina	C18	X AK 3
+C19	Niken Ayu Dia Pasha	C19	X AK 3
+C20	Nurina Hardianti Rokmana	C20	X AK 3
+C21	Putri Aprilia Danisa Fatma	C21	X AK 3
+C22	Ratna Antika Permatasari	C22	X AK 3
+C23	Ronaldo Kristian Abimayu	C23	X AK 3
+C24	Salman Faris	C24	X AK 3
+C25	Wanda Amelia Ramadhani	C25	X AK 3
+C26	Wenda Ratna Oktiara Putri	C26	X AK 3
+D1	Adinda Ayu  Sabila	D1	X DKV 1
+D2	Aditya Putra Pratama	D2	X DKV 1
+D3	Agung Sabanda	D3	X DKV 1
+D4	Ahmad Andrian Giofani	D4	X DKV 1
+D5	Ahmad Daniel Al Hafizi	D5	X DKV 1
+D6	Ahmad Tegar Syafa'at	D6	X DKV 1
+D7	Ahmad Yusup Ramadana	D7	X DKV 1
+D8	Akhmad Fakhri Barlaman	D8	X DKV 1
+D9	Bima Marta Wijaya	D9	X DKV 1
+D10	Carissa Evita Priyono	D10	X DKV 1
+D11	Eka Aulia Regina Putri	D11	X DKV 1
+D12	Fitri Kurnia Putri	D12	X DKV 1
+D13	Moh. Rendy Arifin	D13	X DKV 1
+D14	Muhammad Maulana Krisna Pratama	D14	X DKV 1
+D15	Muhammad Rafa Setiawan	D15	X DKV 1
+D16	Nazarudin Fata	D16	X DKV 1
+D17	Salsabila Qurrota A'yun	D17	X DKV 1
+D18	Totti Andreano	D18	X DKV 1
+D19	Vanesya Meiranata	D19	X DKV 1
+E1	A Sendy Razka Pradana	E1	X DKV 2
+E2	Achmad Farhan Al Maulidi	E2	X DKV 2
+E3	Acmad Rafi Najmus Sakib	E3	X DKV 2
+E4	Ahmad Afif Khoirul Anwar	E4	X DKV 2
+E5	Ahmad Alfin Hamdanil Huda	E5	X DKV 2
+E6	Alfian Syah	E6	X DKV 2
+E7	Deta Fatihan Nisa Annaura	E7	X DKV 2
+E8	Fardan Alfi Yoga Prayetna	E8	X DKV 2
+E9	M. Galih Surya Habibi	E9	X DKV 2
+E10	M. Irza Maulana	E10	X DKV 2
+E11	M. Nabil Alfarit	E11	X DKV 2
+E12	M. Nazril Ilham Firmansyah	E12	X DKV 2
+E13	Muh. Miftahul Rizky	E13	X DKV 2
+E14	Muh. Rizki Maulana Bahtiar	E14	X DKV 2
+E15	Muhammad Arif Setiawan	E15	X DKV 2
+E16	Muhammad Fuad Ahsan	E16	X DKV 2
+E17	Muhammad Marfel Ana Manis Tofani	E17	X DKV 2
+E18	Nico Wahyu Pratama	E18	X DKV 2
+E19	Nizam Zaki Hakiki	E19	X DKV 2
+E20	Siti  Airatul Ramadani	E20	X DKV 2
+E21	Zakaria	E21	X DKV 2
+A1	Alfa Risqi	A1	XI AK 1
+A2	Aprilia Salwa Salsabila	A2	XI AK 1
+A3	Azzahra Salma Fauziyya	A3	XI AK 1
+A4	Cantika Putri Cahyani	A4	XI AK 1
+A5	Citra Putri Ramadhani	A5	XI AK 1
+A6	Davit Kurniawan	A6	XI AK 1
+A7	Deni Ahmad Kafi	A7	XI AK 1
+A8	Dewi Rosita	A8	XI AK 1
+A9	Edo`o Surya Fitra Ansyah	A9	XI AK 1
+A10	Eka Izza Afkarina	A10	XI AK 1
+A11	Fiantika Ilfiana Wardani	A11	XI AK 1
+A12	Hesti Prabawati	A12	XI AK 1
+A13	Khofia Sofi Hidayatun Nida'	A13	XI AK 1
+A14	Lusiana Kurniasari	A14	XI AK 1
+A15	M. Sandy Razka Agiza	A15	XI AK 1
+A16	M. Yusuf Fahmi	A16	XI AK 1
+A17	Maylantika Katerina	A17	XI AK 1
+A18	Moch. Sulthan Haqiqi	A18	XI AK 1
+A19	Mohamad Faris Maulana	A19	XI AK 1
+A20	Muhammad Ali Hidayatulloh	A20	XI AK 1
+A21	Muhammad Bayu Fathur Rohman	A21	XI AK 1
+A22	Muhammad Bintang Baraka	A22	XI AK 1
+A23	Muhammad Fahri Wahyu Juniansah	A23	XI AK 1
+A24	Muhammad Nizar Anwarudin	A24	XI AK 1
+A25	Nafila Indah Lestari	A25	XI AK 1
+A26	Ovarika Ayu M.	A26	XI AK 1
+A27	Ricky Pratama Bagaskara Adiyasa	A27	XI AK 1
+A28	Rosa Nurlaili	A28	XI AK 1
+A29	Siti Khomariyah	A29	XI AK 1
+A30	Siti Nabila Laqonatil Ilmi	A30	XI AK 1
+A31	Sonia Diva Safitri	A31	XI AK 1
+A32	Zahra Oktaviani Safitri	A32	XI AK 1
+A33	Zellin Makhasina	A33	XI AK 1
+B1	Ahmad Agil Fatoni	B1	XI AK 2
+B2	Ali Hasan Firdaus	B2	XI AK 2
+B3	Anita Ayu Purnamasari	B3	XI AK 2
+B4	Dewi Riska Amelia	B4	XI AK 2
+B5	Dian Sahputra	B5	XI AK 2
+B6	Dimas Putri Supawesti	B6	XI AK 2
+B7	Firda Setiawan	B7	XI AK 2
+B8	Imam Nurul Hanafi	B8	XI AK 2
+B9	Jeni Dwi Ariani	B9	XI AK 2
+B10	Juwita Puji Indah Lestari	B10	XI AK 2
+B11	Kelvin Cong	B11	XI AK 2
+B12	Kholifah	B12	XI AK 2
+B13	L. Vita Dia Maharani	B13	XI AK 2
+B14	M Ferdi Setiawan	B14	XI AK 2
+B15	M. Risqi Putra Aditiya	B15	XI AK 2
+B16	Mamluatul Hasanah	B16	XI AK 2
+B17	Moh. Zainul Fuad	B17	XI AK 2
+B18	Muh. Rizki Al Aziz	B18	XI AK 2
+B19	Muhammad Haris Al Fazhri	B19	XI AK 2
+B20	Muhammad Yusuf	B20	XI AK 2
+B21	Nazwa Aliatus Sha'Adhah	B21	XI AK 2
+B22	Nindiana Nazhalina	B22	XI AK 2
+B23	Nuril Izza Ahmad	B23	XI AK 2
+B24	Ratih Ayu Wulandari	B24	XI AK 2
+B25	Reni Khusnia Sari	B25	XI AK 2
+B26	Renof Suhada Yunus	B26	XI AK 2
+B27	Rifka Aulia	B27	XI AK 2
+B28	Sabilla Putri	B28	XI AK 2
+B29	Shofin Naila Firda	B29	XI AK 2
+B30	Siti Bariroh	B30	XI AK 2
+B31	Syifa Auliatur Rohmah	B31	XI AK 2
+B32	Ulya Septi Rahmadani	B32	XI AK 2
+B33	Widya Yuspita Sari	B33	XI AK 2
+C1	Achmad Ferdi Tri Aditia	C1	XI AK 3
+C2	Adelia Zahra	C2	XI AK 3
+C3	Ahmad Dzaky Raissa Evania Putra	C3	XI AK 3
+C4	Ahmat Aldi	C4	XI AK 3
+C5	Ahmat Aldo	C5	XI AK 3
+C6	Akhmad Rifaldi	C6	XI AK 3
+C7	Akhmad Rifaldo	C7	XI AK 3
+C8	Berliana Sofia Putri	C8	XI AK 3
+C9	Dani Aditya	C9	XI AK 3
+C10	Denis Ali Wafa	C10	XI AK 3
+C11	Dhea Fara Dita	C11	XI AK 3
+C12	Dyanita Nur Hidayah	C12	XI AK 3
+C13	Friska Verdiana Sari	C13	XI AK 3
+C14	Kesya Agustina Eko Widodo	C14	XI AK 3
+C15	Khafidatul Khasanah	C15	XI AK 3
+C16	M. Deni Ari Abdillah	C16	XI AK 3
+C17	M. Munirul Umam	C17	XI AK 3
+C18	Mahmud Ihsan	C18	XI AK 3
+C19	Mita Nur Hasanah	C19	XI AK 3
+C20	Mohamad Dhani Hermansyah	C20	XI AK 3
+C21	Muhammad Shadidul Ikrom	C21	XI AK 3
+C22	Nanda Berliana Safira	C22	XI AK 3
+C23	Nanda Laily Ramadina	C23	XI AK 3
+C24	Nur Cahyati	C24	XI AK 3
+C25	Reva Puji Rahayu	C25	XI AK 3
+C26	Riski Dwi Saputra	C26	XI AK 3
+C27	Rosa Suryani Prasetyo	C27	XI AK 3
+C28	Septian Aji Pangestu	C28	XI AK 3
+C29	Siti Novita Triwulandari	C29	XI AK 3
+C30	Siti Nur Cahya Cacania	C30	XI AK 3
+C31	Tamara Gayatri	C31	XI AK 3
+C32	Tiya Ramadona	C32	XI AK 3
+C33	Umu Faradisa Ulia	C33	XI AK 3
+C34	Vivi Amalia Susanti	C34	XI AK 3
+D1	A Dalni Al Hadi	D1	XI AK 4
+D2	Ahmad Halan Mustofa	D2	XI AK 4
+D3	Ainun Dwi Anisa	D3	XI AK 4
+D4	Amelia Dwi Saputri	D4	XI AK 4
+D5	Aurel Lia Wardatul Husnah	D5	XI AK 4
+D6	Dwi Faturahman	D6	XI AK 4
+D7	Dzaki Ahmad Gunawan	D7	XI AK 4
+D8	Elsa Ramandita	D8	XI AK 4
+D9	Endah Resti Iswahyuni	D9	XI AK 4
+D10	Frisa Juanes Safara	D10	XI AK 4
+D11	Gilang Adi Saputro	D11	XI AK 4
+D12	Lia Restuning Ramadhani	D12	XI AK 4
+D13	Lusi Rahmadani	D13	XI AK 4
+D14	Lusi Ulmawati	D14	XI AK 4
+D15	Moh Aditya	D15	XI AK 4
+D16	Muhammad Nuril Huda	D16	XI AK 4
+D17	Mohamad Sahrul Gunawan	D17	XI AK 4
+D18	Mohammad Aditiya Mochosin	D18	XI AK 4
+D19	Mohammad Raditya	D19	XI AK 4
+D20	Muhammad Nur Syahid	D20	XI AK 4
+D21	Naysila Laudiyasari	D21	XI AK 4
+D22	Nazwa Olivia Efendi	D22	XI AK 4
+D23	Neli Agustin N	D23	XI AK 4
+D24	Nor Aini	D24	XI AK 4
+D25	Nurmey Marifatul Rosida	D25	XI AK 4
+D26	Rena Khusnia Sara	D26	XI AK 4
+D27	Reno Versa Prasetyo	D27	XI AK 4
+D28	Saljuni Hidayah	D28	XI AK 4
+D29	Sevira Bintang Denistiana	D29	XI AK 4
+D30	Siti Mardiana	D30	XI AK 4
+D31	Tarisa Eka Pertiwi	D31	XI AK 4
+D32	Tisha Neta M	D32	XI AK 4
+D33	Trista Cindy Ramadhani	D33	XI AK 4
+D34	Uswatul Puja Agustin	D34	XI AK 4
+D35	Zezha Asfi Nur Diana	D35	XI AK 4
+E1	Ahmad Lucky Septyawan	E1	XI DKV
+E2	Alfino Dwi Okta Hidayat	E2	XI DKV
+E3	Andika Dwi Febrianto	E3	XI DKV
+E4	Carissa Julia Salsabella	E4	XI DKV
+E5	Dewi Masitoh	E5	XI DKV
+E6	Dio Dwi Cahya	E6	XI DKV
+E7	Ecca Lutfiana	E7	XI DKV
+E8	Fairgi Rizal Akbar	E8	XI DKV
+E9	Isro'Ul Khusnah	E9	XI DKV
+E10	Jefta Eka Tito Fahreza	E10	XI DKV
+E11	Khilyatul Ulya	E11	XI DKV
+E12	Koming Sekar Harum Artha Ningsih	E12	XI DKV
+E13	M Ubaidillah	E13	XI DKV
+E14	M. Hafis Al Fitra	E14	XI DKV
+E15	Moh. Arrafi Syah	E15	XI DKV
+E16	Moh. Diky Siswanto	E16	XI DKV
+E17	Muhammad Sururil Aziz	E17	XI DKV
+E18	Nickolas Pradana Mahardika	E18	XI DKV
+E19	Nuralisa Elok Hidayatul Laila	E19	XI DKV
+E20	Rindi Agustin	E20	XI DKV
+E21	Silsa Arina Manasikana	E21	XI DKV
+E22	Sulton Maulana Ibrahim	E22	XI DKV
+E23	Try Masetya Wiguna	E23	XI DKV
+E24	Vriska Ayu Puspita	E24	XI DKV
+E25	Yuniska Sinta Pratiwi	E25	XI DKV
+E26	Callista Khansa Aurelia Setiawan	E26	XI DKV
+A1	Afiqoh Syasya Ramadhani	A1	XII AK 1
+A2	Ahmad Abi Anu Magalih	A2	XII AK 1
+A3	Ahmad Danang Saputra Ramadhani	A3	XII AK 1
+A4	Ahmad Ghulam Milki Rozikin	A4	XII AK 1
+A5	Ahmad Ilham Nafik	A5	XII AK 1
+A6	Anggadai	A6	XII AK 1
+A7	Anggun Lailatul Isnaini	A7	XII AK 1
+A8	Dea Daminica Yasintia	A8	XII AK 1
+A9	Devi Kumaira Zahro	A9	XII AK 1
+A10	Dewi Ulidatul Hikmah	A10	XII AK 1
+A11	Dita Yulia Putri	A11	XII AK 1
+A12	Diva Nur Jannah	A12	XII AK 1
+A13	Fitria Angellina Dwi Oktavia	A13	XII AK 1
+A14	Fitriana	A14	XII AK 1
+A15	Galang Ardi Prayoga	A15	XII AK 1
+A16	Haysell Virga Octha Pratama	A16	XII AK 1
+A17	M Reifan Maulana	A17	XII AK 1
+A18	M. Agung Adi Saputra	A18	XII AK 1
+A19	M. Assel Nadaini Dawa	A19	XII AK 1
+A20	Miko Baetulloh	A20	XII AK 1
+A21	Moh. Fadlilatul Ubaidillah	A21	XII AK 1
+A22	Muhammad Nico Ramadani	A22	XII AK 1
+A23	Nazah Zahrotus Wahidah	A23	XII AK 1
+A24	Nesya Meisa Andini	A24	XII AK 1
+A25	Nila Julia Lestari	A25	XII AK 1
+A26	Reza Bagus Julio Virmansyah	A26	XII AK 1
+A27	Salsabila	A27	XII AK 1
+A28	Siti Husnul Khotimah	A28	XII AK 1
+A29	Uul Faridatul Jannah	A29	XII AK 1
+A30	Yunita Dwi Apriliya	A30	XII AK 1
+B1	Adam Mahesa	B1	XII AK 2
+B2	Afiq Ruwifahdhan	B2	XII AK 2
+B3	Agustin Ifan Efendi	B3	XII AK 2
+B4	Amanda Luki Sefira	B4	XII AK 2
+B5	Anton Agus Syahputro	B5	XII AK 2
+B6	Chelsae Putriana Hardiono	B6	XII AK 2
+B7	Dinda Dwi Rahayu	B7	XII AK 2
+B8	Ekzha Nadhifatul Isma	B8	XII AK 2
+B9	Farid Octafitriani	B9	XII AK 2
+B10	Keysa Aulia Zahra	B10	XII AK 2
+B11	Lailatul Qibtiyah	B11	XII AK 2
+B12	M. Dwika Gifari Auliansyah	B12	XII AK 2
+B13	M. Idam David	B13	XII AK 2
+B14	Maydea Siti Khairunnisa'	B14	XII AK 2
+B15	Muhamad Adit Saputra	B15	XII AK 2
+B16	Muhammad Affan Ghofar	B16	XII AK 2
+B17	Muhammad Alfin Mubarok	B17	XII AK 2
+B18	Muhammad Athala Nur Fajri	B18	XII AK 2
+B19	Muhammad Saifullah	B19	XII AK 2
+B20	Naja Miftakhudin Al Khoiri	B20	XII AK 2
+B21	Nur Azizah Eka Julianti	B21	XII AK 2
+B22	Rahma Wulan Ramadani	B22	XII AK 2
+B23	Ramadani	B23	XII AK 2
+B24	Refalina Geanuranisa	B24	XII AK 2
+B25	Rizal Maulana Habibi	B25	XII AK 2
+B26	Roziana Ulfa	B26	XII AK 2
+B27	Ryan Adi Pratama	B27	XII AK 2
+B28	Safira Anugraheni	B28	XII AK 2
+B29	Titania Nayla Adha	B29	XII AK 2
+B30	Umi Istianatul Fitroh	B30	XII AK 2
+B31	Zaskia Dewi Ratih	B31	XII AK 2
+C1	Adinda Putri Mariyati	C1	XII AK 3
+C2	Andini Agus Vina	C2	XII AK 3
+C3	Canda Raisa Umami	C3	XII AK 3
+C4	Dita Olivia	C4	XII AK 3
+C5	Diva Arga Dwi Maulana	C5	XII AK 3
+C6	Dyah Ayu Pitaloka	C6	XII AK 3
+C7	Eka Septiana Rahmadani	C7	XII AK 3
+C8	Elfarino Arridhani	C8	XII AK 3
+C9	Fabyan Adam Fazalli	C9	XII AK 3
+C10	Fitria Nur Aini	C10	XII AK 3
+C11	Ghali Hari Wiyono	C11	XII AK 3
+C12	Khofifatul Fikroh	C12	XII AK 3
+C13	M. Wildan Bagus Al Ghozali	C13	XII AK 3
+C14	Mafaza Raihanun Naim	C14	XII AK 3
+C15	Magista Putri Renata	C15	XII AK 3
+C16	Moh. Agung Candra Ardinata Ivansyah	C16	XII AK 3
+C17	Moh. Wafa Rofik Yusuf	C17	XII AK 3
+C18	Mohamad Ruben	C18	XII AK 3
+C19	Mohammad Solehan	C19	XII AK 3
+C20	Nabila Dea Prastiwi	C20	XII AK 3
+C21	Niko Bagus Aditia	C21	XII AK 3
+C22	Oktaviano Rangga Saputra	C22	XII AK 3
+C23	Putri Cahayani	C23	XII AK 3
+C24	rina Duwi Sayanti	C24	XII AK 3
+C25	Rosalia Maisya Salwa	C25	XII AK 3
+C26	Siti Anisatul Rofikoh	C26	XII AK 3
+C27	Siti Nur Azizah	C27	XII AK 3
+C28	Sulton Asma Aji	C28	XII AK 3
+C29	Veri Adi Pratama	C29	XII AK 3
+C30	Yoky Andrianto	C30	XII AK 3
+C31	Zulva Nayla Fadhilah	C31	XII AK 3
+D1	Af Idatul Asna	D1	XII AK 4
+D2	Ageng Prayogi	D2	XII AK 4
+D3	Dentis Ayu Aura Putri	D3	XII AK 4
+D4	Dewi Fatmawatul Jannah	D4	XII AK 4
+D5	Elsa Putri Lestari	D5	XII AK 4
+D6	Fita Agustin Ningrum	D6	XII AK 4
+D7	Ida Lailatul Fajriyah	D7	XII AK 4
+D8	Ilmu Agung Santoso	D8	XII AK 4
+D9	Indah Umdatul Maula	D9	XII AK 4
+D10	Jihan Nino Wardani	D10	XII AK 4
+D11	Kesa Aprelina	D11	XII AK 4
+D12	M. Asyrof Syahrul Akbari	D12	XII AK 4
+D13	M. Sofiyan Sauri	D13	XII AK 4
+D14	Moh. Miftahul Huda	D14	XII AK 4
+D15	Muhammad Zidan Ni'am Zubaedi	D15	XII AK 4
+D16	Nazza Balqista Jihan Al Maghfiroh	D16	XII AK 4
+D17	Novita Purnamasari	D17	XII AK 4
+D18	Putri Fardinal Wijaya	D18	XII AK 4
+D19	Reyvan Nur Cahyono	D19	XII AK 4
+D20	Rifan Andika	D20	XII AK 4
+D21	Risvi Dewi Yunis Pratiwi	D21	XII AK 4
+D22	Sherina Rury Agustina	D22	XII AK 4
+D23	Silvia Wilda Al Aluf	D23	XII AK 4
+D24	Tria Putri Revitaysari	D24	XII AK 4
+D25	Virga Nurindah Sari	D25	XII AK 4
+D26	Windi Pramita Ramadhani	D26	XII AK 4
+D27	Yogi Saputra	D27	XII AK 4
+D28	Zaskia Heryana	D28	XII AK 4
+D29	Serly Azizatul Layliyah	D29	XII AK 4
+D30	Novia Putri Ayu Wulandari	D30	XII AK 4
+E1	Aprillia Putri Cahyani	E1	XII AK 5
+E2	Bulan Ayu Safitri	E2	XII AK 5
+E3	Bunga Rossa Ayu Triyamita	E3	XII AK 5
+E4	Decha Armevianda	E4	XII AK 5
+E5	Dwi Ayuning Tias	E5	XII AK 5
+E6	Ike Rizkiana	E6	XII AK 5
+E7	Intan Nuraini	E7	XII AK 5
+E8	Intan Permatasari	E8	XII AK 5
+E9	Kesi Apriliani	E9	XII AK 5
+E10	Kharisma Dwi Novita	E10	XII AK 5
+E11	Lina Aulia Ramadhani	E11	XII AK 5
+E12	Lina Izza Umami	E12	XII AK 5
+E13	Mawar Distiyaningrum	E13	XII AK 5
+E14	Moh Khoirul Zidan	E14	XII AK 5
+E15	Moh. Aril Makdum	E15	XII AK 5
+E16	Muhamad Irpan Kurniawan	E16	XII AK 5
+E17	Muhammad Munawir Imanul Abadi	E17	XII AK 5
+E18	Muhammad Salafudin Al Ayubi	E18	XII AK 5
+E19	Muhammad Surya Fadhila	E19	XII AK 5
+E20	Muttiara Nikma	E20	XII AK 5
+E21	Nadine Istavada Nada	E21	XII AK 5
+E22	Naila Alvi Sikha	E22	XII AK 5
+E23	Nurul Muslikhatul Khasanah	E23	XII AK 5
+E24	Putri Wulandari Yuniar	E24	XII AK 5
+E25	Rofi'Atul Auliyah	E25	XII AK 5
+E26	Siska Ayu Maulina	E26	XII AK 5
+E27	Siti Chusnul Khotimah	E27	XII AK 5
+E28	Siti Nur Azizah	E28	XII AK 5
+E29	Tika Aprilia Susanti	E29	XII AK 5
+E30	Femas Febri Pratama	E30	XII AK 5
+F1	Agus Saputra	F1	XII DKV
+F2	Ahmad Alfa Mumakiron	F2	XII DKV
+F3	Alfin Yulianto	F3	XII DKV
+F4	Dewi Nawang Wulan	F4	XII DKV
+F5	Ellina Putri Maharani	F5	XII DKV
+F6	Esa Amarulloh Firdaus	F6	XII DKV
+F7	Faisal Firmansyah	F7	XII DKV
+F8	Finda Septiningrum	F8	XII DKV
+F9	Moch. Saiful Huda	F9	XII DKV
+F10	Mochamad Nur Alfian Rosyadi	F10	XII DKV
+F11	Muhammad Adit Ferdiansyah	F11	XII DKV
+F12	Muhammad Yunus Prasetio	F12	XII DKV
+F13	Rendy Kurniawan	F13	XII DKV
+F14	Ressa Aditya Surya Jaya	F14	XII DKV
+F15	Shofian	F15	XII DKV
+F16	Siti Fadillatul Mukarromah	F16	XII DKV
+F17	Siti Nurrohmah	F17	XII DKV
+F18	Thalita Suci Ramadhani	F18	XII DKV
+F19	Winda Dwi Ayu Kristanti	F19	XII DKV
+F20	Moh. Bayu Saputra	F20	XII DKV
+    </textarea>
+
+<script>
+  // parse rawData into structure
+  function parseRaw(){
+    const raw = document.getElementById('rawData').value.trim();
+    const lines = raw.split(/\r?\n/).map(l=>l.trim()).filter(l=>l && !l.startsWith('USERNAME'));
+    const data = {};
+    for(const line of lines){
+      // split by tab
+      const parts = line.split('\t');
+      const username = parts[0] ? parts[0].trim() : '';
+      const name = parts[1] ? parts[1].trim() : '';
+      const kelas = parts[3] ? parts[3].trim() : '';
+      if(!kelas) continue;
+      if(!data[kelas]) data[kelas] = [];
+      data[kelas].push({nama:name, username:username, pass:username}); // password = username
+    }
+    return data;
+  }
+
+  const semua = parseRaw();
+
+  function showClass(){
+    const kelas = document.getElementById('kelasSelect').value;
+    const out = document.getElementById('result');
+    if(!kelas){ out.innerHTML=''; return; }
+    const list = semua[kelas] || [];
+    if(list.length===0){ out.innerHTML = `<p><b>Belum ada data untuk ${kelas}</b></p>`; return; }
+    let html = `<h3>Daftar akun ${kelas} (Total: ${list.length})</h3>`;
+    html += `<table><thead><tr><th>No</th><th>Nama Siswa</th><th>Username</th><th>Password</th></tr></thead><tbody>`;
+    list.forEach((s,i)=>{
+      html += `<tr><td>${i+1}</td><td>${escapeHtml(s.nama)}</td><td>${escapeHtml(s.username)}</td><td>${escapeHtml(s.pass)}</td></tr>`;
+    });
+    html += `</tbody></table>`;
+    out.innerHTML = html;
+  }
+
+  function escapeHtml(t){ return String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+  function copyTable(){
+    const result = document.getElementById('result');
+    if(!result.innerText.trim()){ alert('Pilih kelas dulu.'); return; }
+    const range = document.createRange();
+    range.selectNode(result);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    try{ document.execCommand('copy'); alert('Tabel disalin ke clipboard. Tinggal paste ke grup.'); } catch(e){ alert('Gagal menyalin, coba copy manual.'); }
+    sel.removeAllRanges();
+  }
+
+  function downloadCSV(){
+    const kelas = document.getElementById('kelasSelect').value;
+    if(!kelas){ alert('Pilih kelas dulu.'); return; }
+    const list = semua[kelas] || [];
+    if(list.length===0){ alert('Tidak ada data untuk kelas ini.'); return; }
+    const rows = [['No','Nama Siswa','Username','Password']];
+    list.forEach((s,i)=> rows.push([i+1,s.nama,s.username,s.pass]));
+    const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=`${kelas.replace(/\s+/g,'_')}_akun.csv`; a.click(); URL.revokeObjectURL(url);
+  }
+
+  // auto-show nothing until user picks
+</script>
+</body>
+</html>
